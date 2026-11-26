@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a31">
+<title>DECISION LAB — Smart Decision Workspace</title>
+<style>
+:root{--bg:#f3f5fa;--paper:#fff;--ink:#1c2638;--muted:#69758b;--line:#e2e7f0;--navy:#101a31;--blue:#536fe5;--blue2:#eaf0ff;--teal:#168b78;--amber:#b97920;--red:#c34c5b;--shadow:0 12px 34px rgba(25,39,72,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:radial-gradient(ellipse at 85% 0%,#344b83 0,transparent 40%),linear-gradient(120deg,#101a31,#1c2c50);color:white;padding:30px 20px 25px}.wrap{max-width:1160px;margin:auto}.brand{font-size:11px;letter-spacing:.2em;font-weight:850;color:#aebce7}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px}.hero h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.05em;margin:9px 0 5px}.hero p{color:#d4dcf2;margin:0;line-height:1.55}.hero-badge{border:1px solid #6679a9;border-radius:99px;padding:8px 12px;font-size:12px;white-space:nowrap}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.navin{max-width:1160px;margin:auto;padding:0 16px;display:flex;gap:5px;overflow:auto}.tab{border:0;background:transparent;padding:14px 13px;color:var(--muted);font-size:13px;font-weight:750;white-space:nowrap;border-bottom:3px solid transparent}.tab.active{color:var(--blue);border-color:var(--blue)}
+main{max-width:1160px;margin:22px auto;padding:0 16px 55px}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow);min-width:0}.full{grid-column:1/-1}.head{display:flex;align-items:center;gap:10px;margin-bottom:13px}.step{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--blue2);color:var(--blue);font-size:12px;font-weight:850}.head h2{font-size:16px;margin:0}.sub{font-size:12px;color:var(--muted);line-height:1.6;margin:-6px 0 13px 38px}
+label{display:block;font-size:12px;font-weight:750;margin:11px 0 6px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;color:var(--ink);outline:none}textarea{resize:vertical;min-height:74px;line-height:1.5}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #536fe51a}.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row input{flex:1}
+.btn{border:0;background:var(--blue);color:white;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:800}.btn:hover{filter:brightness(.96)}.btn.alt{background:#edf0f7;color:#33405a}.btn.outline{background:#fff;color:var(--blue);border:1px solid #dce3ff}.btn.danger{background:#fff0f1;color:var(--red)}.btn.small{padding:7px 9px;font-size:11px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.pills{display:flex;flex-wrap:wrap;gap:7px}.pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 10px;font-size:12px;color:#4c5870}.pill.selected{border-color:#9aabf4;background:var(--blue2);color:#405ed2;font-weight:800}
+.list{display:grid;gap:8px;margin-top:10px}.item{border:1px solid var(--line);border-radius:11px;padding:10px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px}.item b{font-size:13px}.muted{color:var(--muted)}.empty{border:1px dashed var(--line);padding:14px;border-radius:11px;text-align:center;color:var(--muted);font-size:12px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f6f8fc;border-radius:12px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:19px;margin-top:3px}
+.notice{border-radius:11px;padding:11px 13px;background:#f4f7ff;color:#52617d;font-size:12px;line-height:1.6}.notice.warn{background:#fff8eb;color:#8d641f}.notice.good{background:#ecf8f3;color:#26745d}
+.criteria{display:grid;gap:9px}.criterion{border:1px solid var(--line);border-radius:12px;padding:11px}.ctop{display:flex;justify-content:space-between;gap:8px;align-items:center}.ctop b{font-size:13px}.range{display:flex;align-items:center;gap:10px;margin-top:7px}.range input{padding:0;accent-color:var(--blue)}.range span{min-width:42px;text-align:right;font-size:12px;font-weight:850;color:var(--blue)}.weightfoot{background:#f5f7ff;padding:10px 12px;border-radius:10px;margin-top:10px;display:flex;justify-content:space-between;font-size:12px}
+.rule{display:grid;grid-template-columns:1.3fr 1fr 1fr 100px auto;gap:7px;margin-top:8px;align-items:center}.rule input,.rule select{font-size:12px;padding:9px 7px}
+.tablewrap{overflow:auto}.scoretable{border-collapse:collapse;width:100%;min-width:540px;font-size:12px}.scoretable th,.scoretable td{padding:9px;border-bottom:1px solid var(--line);text-align:center}.scoretable th:first-child,.scoretable td:first-child{text-align:left;font-weight:750}.scoretable input{min-width:54px;text-align:center;padding:7px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.result{display:none}.result.show{display:block}.winner{background:linear-gradient(115deg,#edf2ff,#f7f8ff);border:1px solid #dce4ff;padding:17px;border-radius:14px;margin-bottom:13px}.winner small{color:var(--blue);font-weight:850;letter-spacing:.12em}.winner h3{font-size:25px;margin:6px 0}.winner p{font-size:12px;color:var(--muted);margin:0}.barrow{display:grid;grid-template-columns:105px 1fr 58px;gap:9px;align-items:center;margin:11px 0;font-size:12px}.bar{height:9px;border-radius:99px;background:#edf0f6;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7c91f2,#536fe5)}.reason{background:#f7f8fb;padding:13px;border-radius:12px;font-size:12px;line-height:1.75}.reason ul{padding-left:18px;margin:7px 0}
+.searchlinks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.searchlink{display:block;text-decoration:none;border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--ink);font-size:12px}.searchlink b{display:block;margin-bottom:3px}.searchlink span{color:var(--muted);font-size:11px}
+.weatherbox{display:grid;grid-template-columns:1fr 1fr;gap:10px}.weatherday{background:#f6f8fc;border-radius:12px;padding:12px}.weatherday strong{font-size:20px}.weatherday small{display:block;color:var(--muted);margin-top:4px}
+.source{font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px}.divider{height:1px;background:var(--line);margin:15px 0}
+footer{max-width:1160px;margin:-33px auto 30px;padding:0 16px;color:var(--muted);font-size:11px;line-height:1.7}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.hero{align-items:start;flex-direction:column}.rule{grid-template-columns:1fr 1fr}.rule button{justify-self:end}.statrow{grid-template-columns:1fr 1fr 1fr}.card{padding:15px}.weatherbox,.searchlinks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">BYTE CLUB · INTERACTIVE WEB PROJECT</div><div class="hero"><div><h1>DECISION LAB</h1><p>정보를 모으고, 조건을 따져보고, 근거를 비교해<br>나에게 맞는 결정을 내리는 범용 의사결정 워크스페이스.</p></div><div class="hero-badge">RESEARCH · LOGIC · WEIGHTED SCORE</div></div></div></header>
+<nav><div class="navin">
+<button class="tab active" data-tab="setup">① 상황 설정</button><button class="tab" data-tab="research">② 정보 탐색</button><button class="tab" data-tab="evaluate">③ 기준 평가</button><button class="tab" data-tab="result">④ 결과 분석</button>
+</div></nav>
+<main>
+<section class="panel active" id="setup">
+<div class="grid">
+<div class="card">
+<div class="head"><span class="step">01</span><h2>무엇을 결정하려 하나요?</h2></div>
+<label>결정 주제</label><input id="topic" placeholder="예: 노트북 구매, 주말 여행지, 동아리 프로젝트 선택">
+<label>상황이나 원하는 조건을 설명해 주세요</label><textarea id="context" placeholder="예: 예산은 150만 원 정도이고, 게임과 학교 과제에 모두 사용할 노트북을 찾고 있어요."></textarea>
+<label>분석 분야</label><div class="pills" id="domains">
+<button class="pill selected" data-domain="general">일반 비교</button><button class="pill" data-domain="product">제품·구매</button><button class="pill" data-domain="travel">여행·장소</button><button class="pill" data-domain="study">학습·일정</button><button class="pill" data-domain="environment">날씨·환경</button><button class="pill" data-domain="other">직접 설정</button>
+</div>
+<div class="actions"><button class="btn outline" id="ideaProduct">제품 예시</button><button class="btn outline" id="ideaTravel">여행 예시</button><button class="btn outline" id="ideaStudy">학습 예시</button></div>
+</div>
+<div class="card">
+<div class="head"><span class="step">02</span><h2>비교할 선택지</h2></div><p class="sub">비교 대상은 사용자가 직접 정합니다. 제품명, 장소, 활동 등 무엇이든 입력할 수 있습니다.</p>
+<div class="row"><input id="optionInput" placeholder="예: 노트북 A, 노트북 B"><button class="btn" id="addOption">추가</button></div>
+<div class="list" id="optionList"><div class="empty">선택지를 2개 이상 추가해 주세요.</div></div>
+<div class="actions"><button class="btn alt small" id="clearOptions">선택지 초기화</button></div>
+<div class="divider"></div>
+<div class="notice">팁: 제품 비교라면 정확한 모델명, 여행이라면 도시나 장소명을 입력하면 정보 탐색 결과가 더 구체적입니다.</div>
+</div>
+<div class="card full">
+<div class="head"><span class="step">03</span><h2>판단에 필요한 정보 찾기</h2></div>
+<p class="sub">입력한 주제와 선택지를 바탕으로 관련 자료를 찾아볼 수 있는 검색 링크를 만듭니다. 검색 결과를 확인한 뒤 중요한 사실을 아래 메모에 기록하세요.</p>
+<div class="searchlinks" id="searchLinks"><div class="empty">주제와 선택지를 입력하면 검색 바로가기가 만들어집니다.</div></div>
+<label>조사한 정보 / 출처 메모</label><textarea id="researchNotes" placeholder="예: 제조사 공식 사양표에서 메모리와 무게를 확인함. 가격은 2026년 11월 26일 판매 페이지 기준."></textarea>
+<div class="notice warn">중요: 이 버전은 웹 검색 결과를 자동으로 읽어 요약하는 AI 서비스가 아니라, 실제 검색으로 이어지는 바로가기와 조사 메모 기능을 제공합니다. 검색 결과의 가격·사양·날씨는 출처와 확인 날짜를 함께 기록하세요.</div>
+</div>
+</div>
+<div class="actions"><button class="btn" id="toResearch">다음: 정보 탐색 →</button></div>
+</section>
+
+<section class="panel" id="research">
+<div class="grid">
+<div class="card">
+<div class="head"><span class="step">A</span><h2>실시간 날씨·환경 정보</h2></div>
+<p class="sub">장소를 입력하면 Open-Meteo 공개 API에서 현재 날씨와 예보를 불러옵니다. 별도 API 키는 필요하지 않습니다.</p>
+<label>도시 또는 장소</label><div class="row"><input id="city" placeholder="예: Seoul, Busan, Tokyo"><button class="btn" id="getWeather">날씨 조회</button></div>
+<div id="weatherResult" class="list"><div class="empty">장소를 입력하고 날씨 조회를 눌러 주세요.</div></div>
+<div class="source">자료 제공: Open-Meteo (날씨 예보 및 지오코딩 API). 위치 검색 결과와 예보는 참고용이며 실제 현지 상황과 차이가 있을 수 있습니다.</div>
+</div>
+<div class="card">
+<div class="head"><span class="step">B</span><h2>제품·장소 자료 검색</h2></div>
+<p class="sub">선택지별로 가격, 성능, 후기, 공식 정보를 찾아볼 수 있도록 검색어를 자동 구성합니다.</p>
+<div id="researchShortcuts" class="list"><div class="empty">선택지를 먼저 등록해 주세요.</div></div>
+<div class="source">검색 결과는 외부 사이트에서 확인해야 합니다. 가격과 재고, 후기의 신뢰도는 판매처 및 확인 시점에 따라 달라집니다.</div>
+</div>
+<div class="card full">
+<div class="head"><span class="step">C</span><h2>조사한 사실 정리</h2></div>
+<p class="sub">각 선택지에 대해 확인한 정보를 기록합니다. 수치 비교에 사용할 정보는 평가표에도 반영해 주세요.</p>
+<div id="factForms"></div>
+</div>
+</div>
+<div class="actions"><button class="btn alt" data-goto="setup">← 이전</button><button class="btn" data-goto="evaluate">다음: 기준 평가 →</button></div>
+</section>
+
+<section class="panel" id="evaluate">
+<div class="grid">
+<div class="card">
+<div class="head"><span class="step">01</span><h2>평가 기준과 중요도</h2></div>
+<p class="sub">무엇을 중요하게 생각하는지 정하세요. 가중치 합계는 자동으로 100%에 맞춰집니다.</p>
+<div class="row"><input id="criterionInput" placeholder="예: 가격, 성능, 이동 시간"><button class="btn" id="addCriterion">기준 추가</button></div>
+<div id="criterionList" class="criteria list"><div class="empty">판단 기준을 추가해 주세요.</div></div>
+<div class="weightfoot"><span>전체 가중치 합계</span><b id="weightTotal">0%</b></div>
+<div class="actions"><button class="btn outline small" id="defaultCriteria">분야별 기준 추천</button></div>
+</div>
+<div class="card">
+<div class="head"><span class="step">02</span><h2>필수 조건 / 제외 규칙</h2></div>
+<p class="sub">반드시 만족해야 하는 조건을 설정합니다. 조건은 아래 평가표의 1~10점 점수에 적용됩니다. 예: '가격 적합도 7점 이상'. 실제 가격(원)은 조사 메모에 기록하고, 가격이 예산에 얼마나 맞는지를 점수로 평가하세요.</p>
+<label>조건 설명</label><input id="ruleName" placeholder="예: 예산은 150만 원 이하">
+<div class="rule"><select id="ruleCriterion" aria-label="조건 기준"></select><select id="ruleOp" aria-label="조건 연산자"><option value="lte">이하 ≤</option><option value="gte">이상 ≥</option><option value="lt">미만</option><option value="gt">초과</option><option value="eq">같음</option></select><input id="ruleValue" type="number" min="1" max="10" placeholder="1~10점"><button class="btn" id="addRule">조건 추가</button></div>
+<div id="ruleList" class="list"><div class="empty">필수 조건이 없다면 건너뛰어도 됩니다.</div></div>
+<div class="notice" style="margin-top:12px">논리 규칙은 '모든 선택지가 반드시 지켜야 하는 조건'으로 작동합니다. 점수 평가와 필수 조건을 구분하면 판단이 더 명확해집니다.</div>
+</div>
+<div class="card full">
+<div class="head"><span class="step">03</span><h2>선택지별 점수 입력</h2></div>
+<p class="sub">각 기준에 대해 1~10점으로 평가하세요. 점수가 높을수록 해당 기준에서 더 적합하다는 뜻입니다. 가격처럼 낮을수록 좋은 항목은 '가격 적합도'처럼 점수의 의미를 통일하세요.</p>
+<div class="tablewrap" id="scoreArea"><div class="empty">선택지와 기준을 먼저 추가하면 평가표가 나타납니다.</div></div>
+<div class="actions"><button class="btn" id="analyze">종합 분석 실행</button><button class="btn alt" id="clearScores">점수 초기화</button></div>
+</div>
+</div>
+<div class="actions"><button class="btn alt" data-goto="research">← 이전</button><button class="btn" id="toResult">결과 분석 →</button></div>
+</section>
+
+<section class="panel" id="result">
+<div class="grid">
+<div class="card full result" id="resultCard">
+<div class="head"><span class="step">✓</span><h2>의사결정 분석 결과</h2></div><div id="resultContent"></div>
+<div class="actions"><button class="btn outline" id="copyResult">결과 복사</button><button class="btn alt" id="downloadReport">보고서 저장 (.txt)</button></div>
+</div>
+<div class="card">
+<div class="head"><span class="step">A</span><h2>판단의 한계와 확인 사항</h2></div>
+<div class="notice">결과는 입력한 자료와 점수에 따라 달라집니다. 가중치가 주관적일 수 있고, 확인하지 못한 정보가 있을 수 있습니다. 추천 결과를 정답으로 받아들이기보다 판단을 돕는 참고 자료로 사용하세요.</div>
+<ul style="font-size:12px;line-height:1.8;color:var(--muted);padding-left:18px"><li>자료 출처와 확인 날짜가 최신인지</li><li>각 선택지의 점수를 같은 기준으로 평가했는지</li><li>필수 조건이 지나치게 엄격하지 않은지</li><li>가중치를 조금 바꿔도 결과가 유지되는지</li></ul>
+</div>
+<div class="card">
+<div class="head"><span class="step">B</span><h2>민감도 분석</h2></div>
+<p class="sub">중요도에 따라 추천 결과가 쉽게 바뀌는지 확인합니다.</p>
+<div id="sensitivity" class="empty">먼저 종합 분석을 실행해 주세요.</div>
+</div>
+</div>
+<div class="actions"><button class="btn alt" data-goto="evaluate">← 평가 수정</button><button class="btn" data-goto="setup">새로운 결정 시작</button></div>
+</section>
+</main>
+<footer>DECISION LAB은 범용 의사결정 보조 도구의 프로토타입입니다. 자동 검색 결과의 수집·요약, 제품 가격 데이터베이스, AI 기반 의미 분석은 서버 및 외부 검색 API 연결이 필요한 별도 확장 기능입니다. 날씨 조회는 Open-Meteo API를 사용합니다.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let domain='general',options=[],criteria=[],rules=[],scores={},facts={},lastReport='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));if(id==='research')renderResearch();if(id==='evaluate')renderEval();if(id==='result'&&lastReport) $('resultCard').classList.add('show');window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>setTab(b.dataset.goto));
+document.querySelectorAll('[data-domain]').forEach(b=>b.onclick=()=>{domain=b.dataset.domain;document.querySelectorAll('[data-domain]').forEach(x=>x.classList.toggle('selected',x===b));});
+function addOption(v){v=v.trim();if(!v||options.includes(v))return;options.push(v);renderOptions();renderResearch();}
+function renderOptions(){$('optionList').innerHTML=options.length?options.map((o,i)=>`<div class="item"><b>${esc(o)}</b><button class="btn danger small" data-rmo="${i}">삭제</button></div>`).join(''):'<div class="empty">선택지를 2개 이상 추가해 주세요.</div>';document.querySelectorAll('[data-rmo]').forEach(b=>b.onclick=()=>{options.splice(+b.dataset.rmo,1);renderOptions();renderResearch();renderEval();});updateSearchLinks();}
+$('addOption').onclick=()=>{addOption($('optionInput').value);$('optionInput').value='';};$('optionInput').onkeydown=e=>{if(e.key==='Enter')$('addOption').click();};$('clearOptions').onclick=()=>{options=[];renderOptions();renderResearch();renderEval();};
+function updateSearchLinks(){let topic=$('topic').value.trim();let q=encodeURIComponent([topic,...options].join(' '));let links=[['일반 웹 검색','https://www.google.com/search?q='+q,'여러 출처에서 폭넓게 확인'],['가격·구매처','https://www.google.com/search?q='+encodeURIComponent(options.join(' ')+' 가격 비교'),'판매 가격과 재고 확인'],['성능·사양','https://www.google.com/search?q='+encodeURIComponent(options.join(' ')+' 성능 사양 비교'),'제조사 사양 및 리뷰 확인'],['공식 정보','https://www.google.com/search?q='+encodeURIComponent(options.join(' ')+' 공식 사이트'),'제조사·기관의 원문 확인']];$('searchLinks').innerHTML=topic||options.length?links.map(x=>`<a class="searchlink" target="_blank" rel="noopener" href="${x[1]}"><b>${x[0]} ↗</b><span>${x[2]}</span></a>`).join(''):'<div class="empty">주제와 선택지를 입력하면 검색 바로가기가 만들어집니다.</div>';}
+$('topic').oninput=updateSearchLinks;
+$('ideaProduct').onclick=()=>{$('topic').value='노트북 구매';$('context').value='학교 과제와 게임을 함께 사용할 노트북을 찾고 있다. 예산과 성능, 휴대성을 비교하고 싶다.';domain='product';selectDomain();options=['노트북 A','노트북 B','노트북 C'];renderOptions();};
+$('ideaTravel').onclick=()=>{$('topic').value='주말 여행지 선택';$('context').value='주말에 갈 여행지를 교통, 비용, 날씨와 활동을 고려해 고르고 싶다.';domain='travel';selectDomain();options=['서울','부산','강릉'];renderOptions();};
+$('ideaStudy').onclick=()=>{$('topic').value='오늘 공부할 과목 정하기';$('context').value='시험 일정과 현재 학습 상태를 고려해 공부 우선순위를 정하고 싶다.';domain='study';selectDomain();options=['수학','영어','과학'];renderOptions();};
+function selectDomain(){document.querySelectorAll('[data-domain]').forEach(x=>x.classList.toggle('selected',x.dataset.domain===domain));updateSearchLinks();}
+$('toResearch').onclick=()=>{if(!options.length) return alert('비교할 선택지를 한 개 이상 입력해 주세요.');setTab('research');};
+function renderResearch(){updateSearchLinks();$('researchShortcuts').innerHTML=options.length?options.map(o=>`<div class="item" style="align-items:flex-start;flex-direction:column"><b>${esc(o)}</b><div class="pills"><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(o+' 가격') }">가격 검색 ↗</a><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(o+' 성능 후기') }">성능·후기 ↗</a><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(o+' 공식') }">공식 정보 ↗</a></div></div>`).join(''):'<div class="empty">선택지를 먼저 등록해 주세요.</div>';
+$('factForms').innerHTML=options.length?options.map((o,i)=>`<div class="criterion"><b>${esc(o)}</b><label>확인한 사실 및 출처</label><textarea data-fact="${i}" placeholder="가격, 성능, 위치, 장단점, URL 또는 출처와 확인 날짜를 기록하세요.">${esc(facts[i]||'')}</textarea></div>`).join(''):'<div class="empty">선택지를 등록하면 조사 메모란이 나타납니다.</div>';document.querySelectorAll('[data-fact]').forEach(t=>t.oninput=()=>facts[t.dataset.fact]=t.value);}
+async function getWeather(){let city=$('city').value.trim();if(!city)return alert('도시나 장소를 입력해 주세요.');$('weatherResult').innerHTML='<div class="empty">날씨 정보를 불러오는 중…</div>';try{let g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=ko&format=json');if(!g.ok)throw Error('위치 검색 실패');let gd=await g.json();if(!gd.results?.length)throw Error('장소를 찾지 못했습니다. 영문 도시명으로 다시 시도해 보세요.');let p=gd.results[0];let u=`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=auto&forecast_days=3`;let r=await fetch(u);if(!r.ok)throw Error('예보 조회 실패');let d=await r.json();let air=null;try{let ar=await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${p.latitude}&longitude=${p.longitude}&current=pm10,pm2_5,european_aqi,uv_index&timezone=auto`);if(ar.ok)air=(await ar.json()).current;}catch(e){}let desc=code=>({0:'맑음',1:'대체로 맑음',2:'부분적으로 흐림',3:'흐림',45:'안개',48:'안개',51:'약한 이슬비',53:'이슬비',55:'강한 이슬비',61:'약한 비',63:'비',65:'강한 비',71:'약한 눈',73:'눈',75:'강한 눈',80:'소나기',81:'소나기',82:'강한 소나기',95:'뇌우'})[code]||'날씨 변화';let cur=d.current,days=d.daily;$('weatherResult').innerHTML=`<div class="item"><div><b>${esc(p.name)}${p.admin1?', '+esc(p.admin1):''}, ${esc(p.country||'')}</b><div class="muted" style="font-size:11px">현재 날씨 · ${desc(cur.weather_code)}</div></div><strong style="font-size:24px">${Math.round(cur.temperature_2m)}°C</strong></div><div class="statrow"><div class="stat"><small>체감 온도</small><strong>${Math.round(cur.apparent_temperature)}°</strong></div><div class="stat"><small>습도</small><strong>${cur.relative_humidity_2m}%</strong></div><div class="stat"><small>풍속</small><strong>${cur.wind_speed_10m} km/h</strong></div></div><div class="weatherbox">${days.time.map((t,i)=>`<div class="weatherday"><small>${t}</small><strong>${Math.round(days.temperature_2m_max[i])}° / ${Math.round(days.temperature_2m_min[i])}°</strong><small>${desc(days.weather_code[i])} · 강수확률 ${days.precipitation_probability_max[i]??'정보 없음'}%</small></div>`).join('')}</div>${air?`<div class="statrow"><div class="stat"><small>대기질 지수 (유럽 AQI)</small><strong>${air.european_aqi??'—'}</strong></div><div class="stat"><small>초미세먼지 PM2.5</small><strong>${air.pm2_5??'—'}</strong></div><div class="stat"><small>미세먼지 PM10</small><strong>${air.pm10??'—'}</strong></div></div><div class="source">대기질은 Open-Meteo Air Quality API의 현재 추정값입니다. 단위는 PM2.5·PM10 μg/m³, AQI는 유럽 지수입니다.</div>`:''}<div class="source">좌표: ${p.latitude.toFixed(2)}, ${p.longitude.toFixed(2)} · 예보 시간대: ${d.timezone}</div>`;}catch(e){$('weatherResult').innerHTML=`<div class="notice warn">${esc(e.message)}. 인터넷 연결을 확인해 주세요.</div>`;}}
+$('getWeather').onclick=getWeather;$('city').onkeydown=e=>{if(e.key==='Enter')getWeather();};
+$('defaultCriteria').onclick=()=>{let sets={product:['가격 적합도','성능','내구성','휴대성'],travel:['비용 적합도','이동 편의성','날씨 적합도','즐길 거리'],study:['긴급성','중요도','학습 부담','시험 연관성'],environment:['안전성','접근성','환경 영향','비용'],general:['효율성','비용 적합도','편의성','위험도'],other:['효율성','비용','편의성','안정성']};criteria=(sets[domain]||sets.general).map(n=>({name:n,weight:25}));renderEval();};
+function addCriterion(n){n=n.trim();if(!n||criteria.some(c=>c.name===n))return;criteria.push({name:n,weight:Math.round(100/(criteria.length+1))});normalize();}
+function normalize(){if(!criteria.length)return;let sum=criteria.reduce((a,c)=>a+c.weight,0);if(sum<=0){criteria.forEach(c=>c.weight=0);return;}let v=criteria.map(c=>100*c.weight/sum),f=v.map(Math.floor),left=100-f.reduce((a,b)=>a+b,0);v.map((x,i)=>({i,d:x-f[i]})).sort((a,b)=>b.d-a.d).slice(0,left).forEach(x=>f[x.i]++);criteria.forEach((c,i)=>c.weight=f[i]);}
+function renderEval(){let list=$('criterionList');list.innerHTML=criteria.length?criteria.map((c,i)=>`<div class="criterion"><div class="ctop"><b>${esc(c.name)}</b><button class="btn danger small" data-delc="${i}">삭제</button></div><div class="range"><input type="range" min="0" max="100" value="${c.weight}" data-w="${i}"><span>${c.weight}%</span></div></div>`).join(''):'<div class="empty">판단 기준을 추가해 주세요.</div>';document.querySelectorAll('[data-w]').forEach(el=>el.oninput=()=>{criteria[+el.dataset.w].weight=+el.value;normalize();renderEval();});document.querySelectorAll('[data-delc]').forEach(b=>b.onclick=()=>{let i=+b.dataset.delc;criteria.splice(i,1);rules=rules.filter(r=>r.c!==i).map(r=>({...r,c:r.c>i?r.c-1:r.c}));normalize();renderEval();});$('weightTotal').textContent=criteria.reduce((a,c)=>a+c.weight,0)+'%';$('weightTotal').style.color=criteria.reduce((a,c)=>a+c.weight,0)===100?'var(--teal)':'var(--red)';$('ruleCriterion').innerHTML=criteria.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('');$('addRule').disabled=!criteria.length;renderRules();renderScores();}
+$('addCriterion').onclick=()=>{addCriterion($('criterionInput').value);$('criterionInput').value='';renderEval();};$('criterionInput').onkeydown=e=>{if(e.key==='Enter')$('addCriterion').click();};
+function renderRules(){$('ruleList').innerHTML=rules.length?rules.map((r,i)=>`<div class="item"><b>${esc(r.name)} · ${esc(criteria[r.c]?.name||'기준')} ${{lte:'≤',gte:'≥',lt:'<',gt:'>',eq:'='}[r.op]} ${r.value}</b><button class="btn danger small" data-delr="${i}">삭제</button></div>`).join(''):'<div class="empty">등록된 필수 조건이 없습니다.</div>';document.querySelectorAll('[data-delr]').forEach(b=>b.onclick=()=>{rules.splice(+b.dataset.delr,1);renderRules();});}
+$('addRule').onclick=()=>{let c=+$('ruleCriterion').value,v=$('ruleValue').value;if(!criteria.length||v==='')return alert('조건 기준과 숫자 값을 입력해 주세요.');rules.push({name:$('ruleName').value.trim()||criteria[c].name+' 조건',c,op:$('ruleOp').value,value:+v});$('ruleName').value='';$('ruleValue').value='';renderRules();};
+function renderScores(){if(!options.length||!criteria.length){$('scoreArea').innerHTML='<div class="empty">선택지와 기준을 먼저 추가해 주세요.</div>';return;}let h='<table class="scoretable"><thead><tr><th>선택지</th>'+criteria.map(c=>`<th>${esc(c.name)}</th>`).join('')+'</tr></thead><tbody>';options.forEach((o,oi)=>{h+=`<tr><td>${esc(o)}</td>`+criteria.map((c,ci)=>`<td><input type="number" min="1" max="10" value="${scores[oi+'-'+ci]??5}" data-score="${oi}-${ci}"></td>`).join('')+'</tr>';});$('scoreArea').innerHTML=h+'</tbody></table>';document.querySelectorAll('[data-score]').forEach(el=>el.onchange=()=>{scores[el.dataset.score]=Math.max(1,Math.min(10,+el.value||1));el.value=scores[el.dataset.score];});}
+$('clearScores').onclick=()=>{scores={};renderScores();};
+function runAnalysis(){if(options.length<2)return alert('선택지를 2개 이상 등록해 주세요.');if(!criteria.length)return alert('판단 기준을 하나 이상 추가해 주세요.');normalize();renderEval();let rows=options.map((name,oi)=>{let vals=criteria.map((c,ci)=>scores[oi+'-'+ci]??5);let fails=rules.filter(r=>{let x=vals[r.c];return r.op==='lte'?x>r.value:r.op==='gte'?x<r.value:r.op==='lt'?x>=r.value:r.op==='gt'?x<=r.value:x!==r.value;});return{name,vals,fails,score:vals.reduce((s,v,i)=>s+v*criteria[i].weight/100,0)};});let valid=rows.filter(r=>!r.fails.length).sort((a,b)=>b.score-a.score),winner=valid[0],topic=$('topic').value.trim()||'선택 상황';let lines=[`DECISION LAB 분석 보고서`,`결정 주제: ${topic}`,`상황 설명: ${$('context').value}`,`추천 결과: ${winner?winner.name+' ('+winner.score.toFixed(2)+'/10)':'필수 조건을 통과한 선택지가 없음'}`,``,`가중치: ${criteria.map(c=>c.name+' '+c.weight+'%').join(', ')}`,`필수 조건: ${rules.length?rules.map(r=>r.name).join('; '):'없음'}`,``,`선택지 분석:`,...rows.map(r=>`${r.name}: ${r.fails.length?'제외 ('+r.fails.map(x=>x.name).join(', ')+')':r.score.toFixed(2)+'점'} · ${criteria.map((c,i)=>c.name+' '+r.vals[i]).join(', ')}`),``,`조사 메모: ${$('researchNotes').value}`,``,`주의: 결과는 사용자가 입력한 정보와 평가를 기반으로 한 참고 자료입니다.`];lastReport=lines.join('\n');$('resultContent').innerHTML=(winner?`<div class="winner"><small>TOP RECOMMENDATION</small><h3>${esc(winner.name)}</h3><p>${esc(topic)} · 가중치 반영 점수 ${winner.score.toFixed(2)} / 10</p></div>`:'<div class="notice warn">필수 조건을 통과한 선택지가 없습니다. 조건이나 입력값을 다시 확인해 주세요.</div>')+rows.map(r=>`<div class="barrow"><b>${esc(r.name)}</b><div class="bar"><i style="width:${r.fails.length?0:r.score*10}%"></i></div><span>${r.fails.length?'<span style="color:var(--red)">제외</span>':r.score.toFixed(2)}</span></div>`).join('')+`<div class="reason"><b>판단 근거</b><ul>${winner?`<li>${esc(winner.name)}은(는) 필수 조건을 모두 통과했습니다.</li><li>설정한 가중치를 반영했을 때 유효한 선택지 중 점수가 가장 높습니다.</li>`:'<li>모든 선택지가 하나 이상의 필수 조건에 걸렸습니다.</li>'}${rows.filter(r=>r.fails.length).map(r=>`<li style="color:var(--red)">${esc(r.name)} 제외: ${r.fails.map(f=>esc(f.name)).join(', ')}</li>`).join('')}</ul><b>조사 메모</b><p>${esc($('researchNotes').value||'기록된 조사 메모가 없습니다.')} </p></div>`;$('resultCard').classList.add('show');
+let sensitivityText='';if(valid.length>1){let baseWinner=valid[0].name;let tests=[];criteria.forEach((c,idx)=>[-10,10].forEach(delta=>{if(c.weight+delta<0||c.weight+delta>100)return;let ws=criteria.map(x=>x.weight);ws[idx]+=delta;let other=ws.reduce((a,b)=>a+b,0);if(other===0)return;let ranked=valid.map(row=>({name:row.name,score:row.vals.reduce((sum,v,j)=>sum+v*ws[j]/other,0)})).sort((a,b)=>b.score-a.score);tests.push({label:c.name+' '+(delta>0?'+':'')+delta+'%p',winner:ranked[0].name});}));let changed=tests.filter(t=>t.winner!==baseWinner);sensitivityText=`현재 1위는 <b>${esc(baseWinner)}</b>이며 2위와의 점수 차이는 ${(valid[0].score-valid[1].score).toFixed(2)}점입니다.<br><br><b>가중치 민감도 검사</b> (각 기준을 ±10%p 조정하고 나머지 비율을 재분배)<ul>${tests.map(t=>`<li>${esc(t.label)} → ${esc(t.winner)} 1위</li>`).join('')}</ul>${changed.length?`<span style="color:var(--amber)">일부 기준 변경에서 1위가 바뀝니다. 추천 결과가 가중치에 민감하므로 기준의 중요도를 다시 검토하세요.</span>`:'현재 시험한 범위에서는 1위가 유지됩니다.'}`;}else if(valid.length===1){sensitivityText='필수 조건을 통과한 선택지가 하나뿐입니다. 제외 조건을 다시 검토해 보세요.';}else{sensitivityText='조건을 통과한 선택지가 없습니다.';}$('sensitivity').innerHTML=`<div class="notice">${sensitivityText}</div>`;setTab('result');}
+$('analyze').onclick=runAnalysis;$('toResult').onclick=runAnalysis;
+$('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText(lastReport);$('copyResult').textContent='복사 완료';setTimeout(()=>$('copyResult').textContent='결과 복사',1500);}catch(e){alert(lastReport);}};
+$('downloadReport').onclick=()=>{let blob=new Blob([lastReport],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='decision-lab-report.txt';a.click();URL.revokeObjectURL(a.href);};
+renderOptions();renderEval();renderResearch();
+</script>
+</body></html>
